@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 
 const stringDate = z.string().transform((date_string) => new Date(date_string))
 const stringedNumber = z.string().transform((val) => parseFloat(val))
@@ -170,11 +170,9 @@ export const OrderSchema = z
 
 export type Order = z.infer<typeof OrderSchema>
 
-const { validateObject: validateOrder, getDummyObject: getDummyOrder, safeParseObject: safeParseOrder } = useSchema<Order>(OrderSchema)
-export { validateOrder, getDummyOrder, safeParseOrder }
+export const { instantiateOrder, safeValidateOrder, parseOrder, validateOrder, safeParseOrder } = createSchemaUtils({ OrderSchema })
 
 const OrdersSchema = z.array(OrderSchema)
 export type Orders = z.infer<typeof OrdersSchema>
 
-const { validateObject: validateOrders, getDummyObject: getDummyOrders, safeParseObject: safeParseOrders } = useSchema<Orders>(OrdersSchema)
-export { validateOrders, getDummyOrders, safeParseOrders }
+export const { instantiateOrders, parseOrders, safeParseOrders, safeValidateOrders, validateOrders } = createSchemaUtils({ OrdersSchema })

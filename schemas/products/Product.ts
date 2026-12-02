@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 
 const dateString = z.union([z.string(), z.date()]).transform((val) => (typeof val === 'object' ? val : new Date(val)))
 const emptyStringToNull = z.union([z.string(), z.null()]).transform((val) => (val === '' || val === null ? null : val))
@@ -115,11 +115,9 @@ const ProductSchema = z.object({
 
 export type Product = z.infer<typeof ProductSchema>
 
-const { validateObject: validateProduct, getDummyObject: getDummyProduct, safeParseObject: safeParseProduct } = useSchema<Product>(ProductSchema)
-export { validateProduct, getDummyProduct, safeParseProduct }
+export const { instantiateProduct, parseProduct, safeParseProduct, safeValidateProduct, validateProduct } = createSchemaUtils({ ProductSchema })
 
 const ProductsSchema = z.array(ProductSchema)
 export type Products = z.infer<typeof ProductsSchema>
 
-const { validateObject: validateProducts, getDummyObject: getDummyProducts, safeParseObject: safeParseProducts } = useSchema<Products>(ProductsSchema)
-export { validateProducts, getDummyProducts, safeParseProducts }
+export const { instantiateProducts, parseProducts, safeParseProducts, safeValidateProducts, validateProducts } = createSchemaUtils({ ProductsSchema })
