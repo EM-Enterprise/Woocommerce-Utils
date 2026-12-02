@@ -1,0 +1,67 @@
+{
+  "date_created": "2025-01-15T10:30:00",
+  "date_created_gmt": "2025-01-15T10:30:00",
+  "date_modified": "2025-01-15T10:30:00",
+  "date_modified_gmt": "2025-01-15T10:30:00",
+  "description": "<p>A test product.</p>",
+  "sku": "FIXTURE-102",
+  "price": "19.95",
+  "regular_price": "24.95",
+  "sale_price": "19.95",
+  "on_sale": true,
+  "date_on_sale_from": "2025-01-15T10:30:00",
+  "date_on_sale_to": null,
+  "status": "publish",
+  "purchasable": true,
+  "virtual": false,
+  "downloadable": false,
+  "downloads": [],
+  "download_limit": -1,
+  "download_expiry": -1,
+  "tax_status": "taxable",
+  "tax_class": "",
+  "manage_stock": true,
+  "stock_quantity": 5,
+  "stock_status": "instock",
+  "backorders": "no",
+  "backorders_allowed": false,
+  "backordered": false,
+  "weight": "0.25",
+  "dimensions": {
+    "length": "10",
+    "width": "5",
+    "height": ""
+  },
+  "shipping_class": "",
+  "shipping_class_id": 0,
+  "meta_data": [
+    {
+      "id": 1,
+      "key": "fixture_details",
+      "value": {
+        "source": "synthetic",
+        "enabled": true
+      }
+    }
+  ],
+  "id": 102,
+  "permalink": "https://example.com/product/fixture-t-shirt/?attribute_pa_color=blue",
+  "image": {
+    "id": 201,
+    "date_created": "2025-01-15T10:30:00",
+    "date_created_gmt": "2025-01-15T10:30:00",
+    "date_modified": "2025-01-15T10:30:00",
+    "date_modified_gmt": "2025-01-15T10:30:00",
+    "src": "https://example.com/t-shirt.jpg",
+    "name": "T-shirt",
+    "alt": ""
+  },
+  "attributes": [
+    {
+      "id": 1,
+      "name": "Color",
+      "option": "Blue"
+    }
+  ],
+  "menu_order": 0
+}

@@ -1,0 +1,103 @@
+{
+  "id": 101,
+  "name": "Fixture T-shirt",
+  "slug": "fixture-t-shirt",
+  "permalink": "https://example.com/product/fixture-t-shirt/",
+  "date_created": "2025-01-15T10:30:00",
+  "date_created_gmt": "2025-01-15T10:30:00",
+  "date_modified": "2025-01-15T10:30:00",
+  "date_modified_gmt": "2025-01-15T10:30:00",
+  "type": "simple",
+  "status": "publish",
+  "featured": false,
+  "catalog_visibility": "visible",
+  "description": "<p>A test product.</p>",
+  "short_description": "",
+  "sku": "FIXTURE-101",
+  "price": "19.95",
+  "regular_price": "24.95",
+  "sale_price": "19.95",
+  "on_sale": true,
+  "date_on_sale_from": "2025-01-15T10:30:00",
+  "date_on_sale_to": null,
+  "purchasable": true,
+  "total_sales": 0,
+  "virtual": false,
+  "downloadable": false,
+  "downloads": [],
+  "download_limit": -1,
+  "download_expiry": -1,
+  "external_url": "",
+  "button_text": "",
+  "tax_status": "taxable",
+  "tax_class": "",
+  "manage_stock": true,
+  "stock_quantity": 5,
+  "stock_status": "instock",
+  "backorders": "no",
+  "backorders_allowed": false,
+  "backordered": false,
+  "sold_individually": false,
+  "weight": "0.25",
+  "dimensions": {
+    "length": "10",
+    "width": "5",
+    "height": ""
+  },
+  "shipping_required": true,
+  "shipping_taxable": true,
+  "shipping_class": "",
+  "shipping_class_id": 0,
+  "reviews_allowed": true,
+  "average_rating": "4.50",
+  "rating_count": 2,
+  "related_ids": [],
+  "upsell_ids": [],
+  "cross_sell_ids": [],
+  "parent_id": 0,
+  "purchase_note": "",
+  "categories": [
+    {
+      "id": 9,
+      "name": "Clothing",
+      "slug": "clothing"
+    }
+  ],
+  "tags": [],
+  "images": [
+    {
+      "id": 201,
+      "date_created": "2025-01-15T10:30:00",
+      "date_created_gmt": "2025-01-15T10:30:00",
+      "date_modified": "2025-01-15T10:30:00",
+      "date_modified_gmt": "2025-01-15T10:30:00",
+      "src": "https://example.com/t-shirt.jpg",
+      "name": "T-shirt",
+      "alt": ""
+    }
+  ],
+  "attributes": [
+    {
+      "id": 1,
+      "name": "Color",
+      "position": 0,
+      "visible": true,
+      "variation": false,
+      "options": ["Blue", "Red"]
+    }
+  ],
+  "default_attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "menu_order": 0,
+  "meta_data": [
+    {
+      "id": 1,
+      "key": "fixture_details",
+      "value": {
+        "source": "synthetic",
+        "enabled": true
+      }
+    }
+  ]
+}
