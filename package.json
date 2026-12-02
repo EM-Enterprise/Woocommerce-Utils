@@ -7,16 +7,13 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json && tsc-alias",
     "test": "jest --coverage",
+    "test:schemas": "jest --runInBand tests/schemas",
+    "test:live": "jest --config jest.live.config.ts --runInBand",
     "prepublishOnly": "npm run build",
     "docs": "typedoc --options typedoc.json",
     "semantic-release": "semantic-release"
   },
   "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
-    },
     "./schemas/*": {
       "import": "./dist/schemas/*.js",
       "require": "./dist/schemas/*.cjs",
@@ -31,11 +28,17 @@
       "import": "./dist/api/*.js",
       "require": "./dist/api/*.cjs",
       "types": "./dist/api/*.d.ts"
+    },
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
     }
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@marty-byrde/zod-utilities": "^2.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
     "@semantic-release/github": "^11.0.1",
@@ -65,8 +68,8 @@
     "typedoc-plugin-missing-exports": "^2.2.0",
     "typedoc-plugin-rename-defaults": "^0.7.0",
     "typescript": "^5.3.3",
-    "zod": "^3.24.1",
-    "zod-validation-error": "^3.4.0"
+    "zod": "^4.6.7",
+    "zod-validation-error": "^5.0.0"
   },
   "repository": {
     "type": "git",

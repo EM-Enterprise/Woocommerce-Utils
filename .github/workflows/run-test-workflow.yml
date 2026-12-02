@@ -1,5 +1,10 @@
 name: Run Tests
 on: push
+
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   run-all-tests:
     runs-on: ubuntu-latest
@@ -11,18 +16,28 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
-      - name: Set up Node 21
-        uses: actions/setup-node@v3
+      - uses: pnpm/action-setup@v6
+        name: Install pnpm
         with:
-          node-version: 21
+          version: 12
+          cache: true
+
+      - name: Set up Node 24.22.1
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+          registry-url: https://npm.pkg.github.com
+          scope: "@marty-byrde"
 
       - name: Install Dependencies
-        run: yarn install
+        run: pnpm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run Jest Tests
-        run: npm run test
+        run: pnpm test
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v5

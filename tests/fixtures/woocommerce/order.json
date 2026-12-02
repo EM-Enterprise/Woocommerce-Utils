@@ -1,0 +1,165 @@
+{
+  "id": 301,
+  "parent_id": 0,
+  "number": "301",
+  "order_key": "wc_order_fixture",
+  "created_via": "rest-api",
+  "version": "9.0.0",
+  "status": "completed",
+  "currency": "EUR",
+  "date_created": "2025-01-15T10:30:00",
+  "date_modified": "2025-01-15T10:30:00",
+  "date_paid": "2025-01-15T10:30:00",
+  "date_completed": "2025-01-15T10:30:00",
+  "date_created_gmt": "2025-01-15T10:30:00",
+  "date_modified_gmt": "2025-01-15T10:30:00",
+  "date_paid_gmt": "2025-01-15T10:30:00",
+  "date_completed_gmt": "2025-01-15T10:30:00",
+  "discount_total": "5.00",
+  "discount_tax": "1.00",
+  "shipping_total": "4.00",
+  "shipping_tax": "0.80",
+  "cart_tax": "3.99",
+  "total": "29.74",
+  "total_tax": "4.99",
+  "prices_include_tax": false,
+  "customer_id": 0,
+  "customer_ip_address": "",
+  "customer_user_agent": "",
+  "customer_note": "",
+  "billing": {
+    "first_name": "Test",
+    "last_name": "Customer",
+    "company": "",
+    "address_1": "1 Example Street",
+    "address_2": "",
+    "city": "Vienna",
+    "state": "",
+    "postcode": "1010",
+    "country": "AT",
+    "email": "customer@example.com",
+    "phone": ""
+  },
+  "shipping": {
+    "first_name": "Test",
+    "last_name": "Customer",
+    "company": "",
+    "address_1": "1 Example Street",
+    "address_2": "",
+    "city": "Vienna",
+    "state": "",
+    "postcode": "1010",
+    "country": "AT"
+  },
+  "payment_method": "bacs",
+  "payment_method_title": "Direct bank transfer",
+  "transaction_id": "",
+  "cart_hash": "",
+  "meta_data": [
+    {
+      "id": 1,
+      "key": "fixture_details",
+      "value": {
+        "source": "synthetic",
+        "enabled": true
+      }
+    }
+  ],
+  "line_items": [
+    {
+      "id": 401,
+      "name": "Fixture T-shirt",
+      "product_id": 101,
+      "variation_id": 0,
+      "quantity": 1,
+      "tax_class": "",
+      "subtotal": "24.95",
+      "subtotal_tax": "4.99",
+      "total": "19.95",
+      "total_tax": "3.99",
+      "taxes": [
+        {
+          "id": 1,
+          "total": "3.99",
+          "subtotal": "3.99"
+        }
+      ],
+      "meta_data": [
+        {
+          "id": 1,
+          "key": "fixture_details",
+          "value": {
+            "source": "synthetic",
+            "enabled": true
+          }
+        }
+      ],
+      "sku": "FIXTURE-101",
+      "price": 19.95
+    }
+  ],
+  "tax_lines": [
+    {
+      "id": 402,
+      "rate_code": "AT-VAT-1",
+      "rate_id": 1,
+      "label": "VAT",
+      "compound": false,
+      "tax_total": "3.99",
+      "shipping_tax_total": "0.80",
+      "meta_data": []
+    }
+  ],
+  "shipping_lines": [
+    {
+      "id": 403,
+      "method_title": "Flat rate",
+      "method_id": "flat_rate",
+      "instance_id": "1",
+      "total": "4.00",
+      "total_tax": "0.80",
+      "taxes": [
+        {
+          "id": 1,
+          "total": "0.80",
+          "subtotal": ""
+        }
+      ],
+      "meta_data": []
+    }
+  ],
+  "fee_lines": [
+    {
+      "id": 404,
+      "name": "Handling",
+      "tax_class": "",
+      "tax_status": "taxable",
+      "total": "1.00",
+      "total_tax": "0.20",
+      "taxes": [
+        {
+          "id": 1,
+          "total": "0.20",
+          "subtotal": ""
+        }
+      ],
+      "meta_data": []
+    }
+  ],
+  "coupon_lines": [
+    {
+      "id": 405,
+      "code": "fixture",
+      "discount": "5.00",
+      "discount_tax": "1.00",
+      "meta_data": []
+    }
+  ],
+  "refunds": [
+    {
+      "id": 406,
+      "reason": "Test refund",
+      "total": "-1.00"
+    }
+  ]
+}

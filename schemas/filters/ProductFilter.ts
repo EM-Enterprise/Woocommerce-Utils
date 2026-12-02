@@ -1,7 +1,8 @@
 import { extendBaseFilterPropsSchema } from '@/schemas/filters/BaseFilterProps'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
-const ProductFilterPropsSchema = extendBaseFilterPropsSchema({
+const WoocommerceProductFilterPropsSchema = extendBaseFilterPropsSchema({
   status: z.enum(['draft', 'pending', 'private', 'publish', 'any']).default('any').optional(),
   include_status: z.array(z.enum(['draft', 'pending', 'private', 'publish', 'any'])).optional(),
   exclude_status: z.array(z.enum(['draft', 'pending', 'private', 'publish', 'any'])).optional(),
@@ -16,11 +17,5 @@ const ProductFilterPropsSchema = extendBaseFilterPropsSchema({
   stock_status: z.enum(['instock', 'outofstock', 'onbackorder']).optional(),
 })
 
-export type ProductFilterProps = z.infer<typeof ProductFilterPropsSchema>
-
-/**
- * Validates a given object against the ProductFilterPropsSchema and provides default values for required properties.
- */
-export function validateProductFilterProps(object: any) {
-  return ProductFilterPropsSchema.parse(object)
-}
+export type ProductFilterProps = z.input<typeof WoocommerceProductFilterPropsSchema>
+export const { safeParseWoocommerceProductFilterProps, parseWoocommerceProductFilterProps } = createSchemaUtils({ WoocommerceProductFilterPropsSchema })

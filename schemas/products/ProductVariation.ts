@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 
 const dateString = z.union([z.string(), z.date()]).transform((val) => (typeof val === 'object' ? val : new Date(val)))
 const stringToNumber = z.union([z.string(), z.number(), z.null()]).transform((val) => (val != null && val.toString().trim().length > 0 ? parseFloat(val.toString()) : null))
 
 const ProductVariationSchema = z.object({
   id: z.number(),
-  name: z.string(),
+  name: z.string().optional().default(''),
   date_created: dateString,
   date_modified: dateString,
   description: z.string(),
@@ -21,7 +21,7 @@ const ProductVariationSchema = z.object({
   date_on_sale_from: dateString.nullable(),
   date_on_sale_to: dateString.nullable(),
 
-  status: z.enum(['publish', 'private', 'draft', 'trash']).default('publish'),
+  status: z.enum(['publish', 'pending', 'private', 'draft', 'trash']).default('publish'),
   purchasable: z.boolean(),
   tax_status: z.enum(['taxable', 'shipping', 'none']).default('taxable'),
   tax_class: z.string().optional(),
@@ -69,11 +69,11 @@ const ProductVariationSchema = z.object({
 
 export type ProductVariation = z.infer<typeof ProductVariationSchema>
 
-const { validateObject: validateProductVariation, getDummyObject: getDummyProductVariation, safeParseObject: safeParseProductVariation } = useSchema<ProductVariation>(ProductVariationSchema)
-export { validateProductVariation, getDummyProductVariation, safeParseProductVariation }
+export const { instantiateProductVariation, parseProductVariation, safeParseProductVariation, safeValidateProductVariation, validateProductVariation } = createSchemaUtils({ ProductVariationSchema })
 
 const ProductVariationsSchema = z.array(ProductVariationSchema)
 export type ProductVariations = z.infer<typeof ProductVariationsSchema>
 
-const { validateObject: validateProductVariations, getDummyObject: getDummyProductVariations, safeParseObject: safeParseProductVariations } = useSchema<ProductVariations>(ProductVariationsSchema)
-export { validateProductVariations, getDummyProductVariations, safeParseProductVariations }
+export const { instantiateProductVariations, parseProductVariations, safeParseProductVariations, safeValidateProductVariations, validateProductVariations } = createSchemaUtils({
+  ProductVariationsSchema,
+})
