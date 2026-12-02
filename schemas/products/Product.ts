@@ -28,7 +28,7 @@ const ProductSchema = z.object({
   tax_status: z.enum(['taxable', 'shipping', 'none']).default('taxable'),
   tax_class: z.string().optional(),
 
-  status: z.enum(['publish', 'private', 'draft', 'trash']).default('publish'),
+  status: z.enum(['publish', 'pending', 'private', 'draft', 'trash']).default('publish'),
   featured: z.boolean().default(false),
   catalog_visibility: z.enum(['visible', 'catalog', 'search', 'hidden']).default('visible'),
 

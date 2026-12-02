@@ -6,7 +6,7 @@ const stringToNumber = z.union([z.string(), z.number(), z.null()]).transform((va
 
 const ProductVariationSchema = z.object({
   id: z.number(),
-  name: z.string(),
+  name: z.string().optional().default(''),
   date_created: dateString,
   date_modified: dateString,
   description: z.string(),
@@ -21,7 +21,7 @@ const ProductVariationSchema = z.object({
   date_on_sale_from: dateString.nullable(),
   date_on_sale_to: dateString.nullable(),
 
-  status: z.enum(['publish', 'private', 'draft', 'trash']).default('publish'),
+  status: z.enum(['publish', 'pending', 'private', 'draft', 'trash']).default('publish'),
   purchasable: z.boolean(),
   tax_status: z.enum(['taxable', 'shipping', 'none']).default('taxable'),
   tax_class: z.string().optional(),

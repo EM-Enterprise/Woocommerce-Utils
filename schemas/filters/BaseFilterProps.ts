@@ -1,4 +1,4 @@
-import { stripZodDefault } from '@marty-byrde/zod-utilities/dist/src/stripZodDefaultValues'
+import { stripZodDefaults } from '@marty-byrde/zod-utilities'
 import { z, ZodRawShape } from 'zod'
 
 const BaseFilterPropsSchema = z.object({
@@ -10,7 +10,7 @@ const BaseFilterPropsSchema = z.object({
   orderby: z.enum(['date', 'modified', 'id', 'include', 'title', 'slug']).default('date').optional(),
 })
 
-const strippedSchema = stripZodDefault(BaseFilterPropsSchema)
+const strippedSchema = stripZodDefaults(BaseFilterPropsSchema)
 export type BaseFilterProps = z.infer<typeof strippedSchema>
 
 /**
