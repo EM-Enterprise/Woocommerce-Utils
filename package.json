@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json && tsc-alias",
     "test": "jest --coverage",
+    "dev": "ts-node -r tsconfig-paths/register --",
     "test:schemas": "jest --runInBand tests/schemas",
     "test:live": "jest --config jest.live.config.ts --runInBand",
     "prepublishOnly": "npm run build",
@@ -38,6 +39,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@ef-carbon/tspm": "^2.2.5",
     "@marty-byrde/zod-utilities": "^2.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
@@ -48,7 +50,8 @@
     "conventional-changelog-conventionalcommits": "^8.0.0",
     "fetch": "^1.1.0",
     "semantic-release": "^24.2.3",
-    "tsc-alias": "^1.8.10"
+    "tsc-alias": "^1.8.10",
+    "tsconfig-paths": "^4.2.0"
   },
   "devDependencies": {
     "@jest/globals": "^29.7.0",
