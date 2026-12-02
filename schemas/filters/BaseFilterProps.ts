@@ -1,7 +1,7 @@
-import { stripZodDefaults } from '@marty-byrde/zod-utilities'
+import { createSchemaUtils, stripZodDefaults } from '@marty-byrde/zod-utilities'
 import { z, ZodRawShape } from 'zod'
 
-const BaseFilterPropsSchema = z.object({
+const WoocommerceBaseFilterSchema = z.object({
   page: z.number().min(1, { message: 'The page must be at least 1.' }).default(1).optional(),
   per_page: z.number().min(1).max(1000, { message: 'The per_page value must not be larger than 1000' }).default(10).optional(),
   exclude: z.array(z.number()).optional(),
@@ -10,15 +10,11 @@ const BaseFilterPropsSchema = z.object({
   orderby: z.enum(['date', 'modified', 'id', 'include', 'title', 'slug']).default('date').optional(),
 })
 
-const strippedSchema = stripZodDefaults(BaseFilterPropsSchema)
-export type BaseFilterProps = z.infer<typeof strippedSchema>
-
+export type WoocommerceBaseFilterProps = z.input<typeof WoocommerceBaseFilterSchema>
 /**
- * Validates a given object against the BaseFilterPropsSchema and provides default values for required properties.
+ * @internal
  */
-export function validateBaseFilterProps(object: any) {
-  return BaseFilterPropsSchema.parse(object)
-}
+export const { parseWoocommerceBaseFilter, safeParseWoocommerceBaseFilter } = createSchemaUtils({ WoocommerceBaseFilterSchema })
 
 /**
  * Extends the BaseFilterPropsSchema with additional properties.
@@ -33,5 +29,5 @@ export function validateBaseFilterProps(object: any) {
  * export type ProductFilterProps = z.infer<typeof ProductFilterPropsSchema>
  */
 export function extendBaseFilterPropsSchema<T extends ZodRawShape>(schema: T) {
-  return BaseFilterPropsSchema.extend(schema)
+  return WoocommerceBaseFilterSchema.extend(schema)
 }

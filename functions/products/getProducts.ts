@@ -1,11 +1,11 @@
 import { useWoocommerce } from '@/api/useWoocommerce'
 import { parseProducts, Product, validateProduct } from '@/schemas/products/Product'
-import { ProductFilterProps, validateProductFilterProps } from '@/schemas/filters/ProductFilter'
+import { parseWoocommerceProductFilterProps, ProductFilterProps } from '@/schemas/filters/ProductFilter'
 import { parseProductVariations, ProductVariation } from '@/schemas/products/ProductVariation'
 import Bottleneck from 'bottleneck'
 
 export async function getProducts(filterProps: ProductFilterProps): Promise<Product[] | never> {
-  const filters = validateProductFilterProps(filterProps)
+  const filters = parseWoocommerceProductFilterProps(filterProps)
   const { get } = useWoocommerce()
 
   let products = await get<Product[]>('products', filters)
