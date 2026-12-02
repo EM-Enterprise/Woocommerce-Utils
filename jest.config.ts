@@ -14,7 +14,7 @@ const config: Config = {
   setupFilesAfterEnv: ['jest-expect-message', './jest.setup.ts', './jest.mocks.ts'],
   coveragePathIgnorePatterns: ['/node_modules/', '/tests/'],
 
-  testPathIgnorePatterns: ['/dist/', '/tests/example.test.ts$'],
+  testPathIgnorePatterns: ['/dist/', '/tests/example.test.ts$', '/tests/live/'],
   randomize: true,
 
   moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {

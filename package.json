@@ -7,6 +7,8 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json && tsc-alias",
     "test": "jest --coverage",
+    "test:schemas": "jest --runInBand tests/schemas",
+    "test:live": "jest --config jest.live.config.ts --runInBand",
     "prepublishOnly": "npm run build",
     "docs": "typedoc --options typedoc.json",
     "semantic-release": "semantic-release"
