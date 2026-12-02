@@ -130,20 +130,20 @@ export const OrderSchema = z
     number: z
       .string()
       .transform((val) => parseFloat(val))
-      .default('10'),
+      .default(10),
     status: z.enum(['pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed', 'trash']).catch('pending'),
     currency: z.enum(['USD', 'EUR', 'GBP']).catch('USD'),
-    date_created: stringDate.default(new Date().toLocaleDateString('de')),
-    date_modified: stringDate.default(new Date().toLocaleDateString('de')),
-    date_paid: stringDate.nullable().default(new Date().toLocaleDateString('de')),
-    date_completed: stringDate.nullable().default(new Date().toLocaleDateString('de')),
+    date_created: stringDate.default(new Date()),
+    date_modified: stringDate.default(new Date()),
+    date_paid: stringDate.nullable().default(new Date()),
+    date_completed: stringDate.nullable().default(new Date()),
 
-    discount_total: stringedNumber.default('0.0'),
-    discount_tax: stringedNumber.default('0.0'),
-    shipping_total: stringedNumber.default('0.0'),
-    shipping_tax: stringedNumber.default('0.0'),
-    total: stringedNumber.default('0.0'),
-    total_tax: stringedNumber.default('0.0'),
+    discount_total: stringedNumber.default(0.0),
+    discount_tax: stringedNumber.default(0.0),
+    shipping_total: stringedNumber.default(0.0),
+    shipping_tax: stringedNumber.default(0.0),
+    total: stringedNumber.default(0.0),
+    total_tax: stringedNumber.default(0.0),
 
     customer_id: z.number().catch(0),
     customer_note: emptyStringNullTransformation.default(''),
