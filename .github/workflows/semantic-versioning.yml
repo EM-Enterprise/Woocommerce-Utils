@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 env:
   GH_TOKEN: ${{ secrets.GH_TOKEN_SEMANTIC_VERSIONING }}
@@ -22,13 +23,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - uses: pnpm/action-setup@v6
+        name: Install pnpm
+        with:
+          version: 12
+          cache: true
+
       - name: Set up Node 24.22.1
         uses: actions/setup-node@v7
         with:
           node-version: 24.22.1
+          registry-url: https://npm.pkg.github.com
+          scope: "@marty-byrde"
 
-      - name: Install dependencies
-        run: pnpm i
+      - name: Install Dependencies
+        run: pnpm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run semantice release
         run: |
