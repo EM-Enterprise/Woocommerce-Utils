@@ -127,7 +127,7 @@ const shipments_schema = z.object({
   tracking_url: z.string(),
   tracking_provider: z.string().optional(),
 
-  status: z.enum(['pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed', 'trash', 'shipped', 'delivered', 'ready-for-shipping']).catch('pending'),
+  status: z.enum(['pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed', 'trash', 'shipped', 'delivered', 'ready-for-shipping']).or(z.string()).catch('pending'),
 })
 
 export const OrderSchema = z
@@ -137,7 +137,7 @@ export const OrderSchema = z
       .string()
       .transform((val) => parseFloat(val))
       .default(10),
-    status: z.enum(['pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed', 'trash', 'withdrawn']).catch('pending'),
+    status: z.enum(['pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed', 'trash', 'withdrawn']).or(z.string()).catch('pending'),
     currency: z.enum(['USD', 'EUR', 'GBP']).catch('USD'),
     date_created: stringDate.default(() => new Date()),
     date_modified: stringDate.default(() => new Date()),
@@ -161,7 +161,7 @@ export const OrderSchema = z
 
     shipping: shipping_schema,
     shipments: z.array(shipments_schema).optional(),
-    shipping_status: z.enum(['not-shipped', 'shipped', 'delivered', 'no-shipping-needed', 'ready-for-shipping']).default('not-shipped').optional(),
+    shipping_status: z.enum(['not-shipped', 'shipped', 'delivered', 'no-shipping-needed', 'ready-for-shipping', 'partially-shipped']).or(z.string()).default('not-shipped').optional(),
     shipping_provider: z.string().optional(),
 
     meta_data: z.array(meta_data_schema),
