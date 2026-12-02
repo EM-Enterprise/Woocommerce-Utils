@@ -1,7 +1,7 @@
 import { useWoocommerce } from '@/api/useWoocommerce'
-import { Product, validateProduct, validateProducts } from '@/schemas/products/Product'
+import { parseProducts, Product, validateProduct } from '@/schemas/products/Product'
 import { ProductFilterProps, validateProductFilterProps } from '@/schemas/filters/ProductFilter'
-import { ProductVariation, validateProductVariations } from '@/schemas/products/ProductVariation'
+import { parseProductVariations, ProductVariation } from '@/schemas/products/ProductVariation'
 import Bottleneck from 'bottleneck'
 
 export async function getProducts(filterProps: ProductFilterProps): Promise<Product[] | never> {
@@ -13,7 +13,7 @@ export async function getProducts(filterProps: ProductFilterProps): Promise<Prod
   // collect product variations and add them to the products array
   products = await collectVariations(products)
 
-  return validateProducts(products)
+  return parseProducts(products)
 }
 
 /**
@@ -54,5 +54,5 @@ async function getProductVariations(parentId: Product['id']): Promise<ProductVar
   const { get } = useWoocommerce()
 
   const variations = await get<ProductVariation[]>(`products/${parentId}/variations`)
-  return validateProductVariations(variations)
+  return parseProductVariations(variations)
 }
