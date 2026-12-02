@@ -1,5 +1,5 @@
+import { stripZodDefault } from '@marty-byrde/zod-utilities/dist/src/stripZodDefaultValues'
 import { z, ZodRawShape } from 'zod'
-import { stripZodDefault } from '@/schemas/utils/stripZodDefaultValues'
 
 const BaseFilterPropsSchema = z.object({
   page: z.number().min(1, { message: 'The page must be at least 1.' }).default(1).optional(),
